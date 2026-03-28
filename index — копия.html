@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Menu</title>
+
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle at center, #111 0%, #000 80%);
+    font-family: Arial, sans-serif;
+    color: orange;
+    text-align: center;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0%;
+    left: 40px;
+    width: 1800px;
+    height: 900px;
+    background: radial-gradient(circle, rgba(255,165,0,0.2), transparent 70%);
+    filter: blur(120px);
+    animation: glowPulse 6s ease-in-out infinite alternate;
+    z-index: 0;
+}
+
+@keyframes glowPulse {
+    from {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    to {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 40px;
+    width: 2px;
+    height: 100%;
+    background: orange;
+    opacity: 0.2;
+}
+
+h1 {
+    margin-top: 20px;
+    font-size: 40px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(2, 250px);
+    grid-gap: 40px;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.box {
+    width: 250px;
+    height: 250px;
+    border: 3px solid orange;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.box:hover {
+    background-color: orange;
+    color: black;
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+.box img {
+    display: none;
+}
+
+.box.has-image .box-img {
+    position: absolute;
+    display: block;
+    left: 50%;
+    top: 70px;
+    transform: translateX(-50%);
+    width: 140px;
+    height: auto;
+    opacity: 0.7;
+    z-index: 1;
+    transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.box.has-image:hover .box-img {
+    filter: blur(4px);
+    opacity: 0.55;
+}
+
+.box span {
+    position: relative;
+    z-index: 2;
+    font-size: 20px;
+}
+
+.box .box-title {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.language {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+}
+
+select {
+    background-color: black;
+    color: orange;
+    border: 2px solid orange;
+    padding: 5px;
+}
+</style>
+
+</head>
+<body>
+
+<h1 id="title">nosaukums</h1>
+
+<div class="container">
+
+    <div class="box has-image" onclick="goTo('page1.html')">
+        <span id="btn1" class="box-title">2</span>
+        <img src="Ekrānuzņēmums 2026-03-15 165407.png" alt="Photo" class="box-img">
+    </div>
+
+    <div class="box has-image" onclick="goTo('page2.html')">
+        <span id="btn2" class="box-title">1</span>
+        <img src="Ekrānuzņēmums 2026-03-15 165407.png" alt="Photo" class="box-img">
+    </div>
+
+    <div class="box has-image" onclick="goTo('page3.html')">
+        <span id="btn3" class="box-title">3</span>
+        <img src="Ekrānuzņēmums 2026-03-15 165407.png" alt="Photo" class="box-img">
+    </div>
+
+    <div class="box has-image" onclick="goTo('page4.html')">
+        <span id="btn4" class="box-title">4</span>
+        <img src="Ekrānuzņēmums 2026-03-15 165407.png" alt="Photo" class="box-img">
+    </div>
+
+</div>
+
+<div class="language">
+    <select onchange="changeLang(this.value)">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+    </select>
+</div>
+
+<script>
+function goTo(page) {
+    window.location.href = page;
+}
+
+function changeLang(lang) {
+    if (lang === "ru") {
+        document.getElementById("title").innerText = "название";
+        document.getElementById("btn1").innerText = "ремонт";
+        document.getElementById("btn2").innerText = "сборка ПК";
+        document.getElementById("btn3").innerText = "кастом";
+        document.getElementById("btn4").innerText = "что-то";
+    } else {
+        document.getElementById("title").innerText = "nosaukums";
+        document.getElementById("btn1").innerText = "repair";
+        document.getElementById("btn2").innerText = "build a pc";
+        document.getElementById("btn3").innerText = "custom";
+        document.getElementById("btn4").innerText = "kaut kas";
+    }
+}
+</script>
+
+</body>
+</html>
